@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080b" />
+  <meta name="description" content="Convert any photo into crisp, studio-grade ASCII art and export as PNG, JPG, PDF, or Video." />
+  <title>ASCII Studio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <noscript>
+    <div class="noscript-banner">
+      JavaScript is required. Please open this page in Chrome, Safari, Firefox, or Edge.
+    </div>
+  </noscript>
+
+  <canvas id="portrait" aria-label="ASCII portrait canvas"></canvas>
+  <input id="picker" type="file" accept="image/*" />
+
+  <main id="welcome">
+    <div class="brand-mark" aria-hidden="true">@</div>
+    <h1>ASCII Studio</h1>
+    <p class="subtitle">Convert any photo into crisp, studio-grade ASCII art.</p>
+
+    <label class="dropzone" for="picker" id="dropzone">
+      <span class="cta">Select Photo</span>
+      <span class="hint">or drop an image anywhere</span>
+    </label>
+  </main>
+
+  <div id="top-bar" hidden>
+    <div class="top-group">
+      <button class="dock-btn" id="btn-style" type="button" title="Cycle intro &amp; outro style">Style: Iris</button>
+      <button class="dock-btn" id="btn-replay" type="button" title="Preview intro &amp; outro (R)">Replay</button>
+    </div>
+    <button class="dock-btn" id="btn-hide" type="button" title="Toggle controls (H)">Hide</button>
+  </div>
+
+  <nav id="controls" aria-label="Studio controls" hidden>
+    <div class="dock-row">
+      <label class="dock-btn" for="picker" id="btn-upload">Photo</label>
+      <label class="dock-slider" title="Adjust brightness">
+        <span>Bright</span>
+        <input id="bright-slider" type="range" min="0.6" max="1.7" step="0.05" value="1.08" />
+      </label>
+      <label class="dock-slider" title="Adjust contrast">
+        <span>Contrast</span>
+        <input id="contrast-slider" type="range" min="0.7" max="1.7" step="0.05" value="1.06" />
+      </label>
+      <label class="dock-slider" title="Adjust color vibrance (0 = monochrome)">
+        <span>Color</span>
+        <input id="color-slider" type="range" min="0" max="1.5" step="0.05" value="1.05" />
+      </label>
+    </div>
+    <div class="dock-row">
+      <button class="dock-btn" id="btn-twinkle" type="button" title="Toggle subtle twinkling &amp; eye motion">Twinkle: Off</button>
+      <button class="dock-btn strong" id="btn-glow" type="button" title="Toggle soft optical glow">Glow: On</button>
+      <button class="dock-btn" id="btn-invert" type="button" title="Invert tones for text or light photos (I)">Invert</button>
+      <button class="dock-btn" id="btn-calib" type="button" title="Calibrate eyes for blinking (C)">Eyes</button>
+      <button class="dock-btn" id="btn-theme" type="button" title="Switch Dark / Light theme (T)">Dark</button>
+      <span class="divider" aria-hidden="true"></span>
+      <button class="dock-btn strong" id="btn-png" type="button">PNG</button>
+      <button class="dock-btn strong" id="btn-jpg" type="button">JPG</button>
+      <button class="dock-btn strong" id="btn-pdf" type="button">PDF</button>
+      <button class="dock-btn strong" id="btn-video" type="button">Video</button>
+      <button class="dock-btn strong" id="btn-share" type="button">Share</button>
+    </div>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="save-modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title" hidden>
+    <p id="save-modal-title">Long-press the image to save, or tap Share.</p>
+    <img id="save-modal-img" alt="Exported ASCII portrait preview" />
+    <div class="modal-actions">
+      <button class="dock-btn strong" id="btn-modal-share" type="button">Share / Save</button>
+      <a class="dock-btn" id="btn-modal-dl" download="ascii-portrait.png">Download</a>
+      <button class="dock-btn" id="btn-modal-close" type="button">Close</button>
+    </div>
+  </div>
+</body>
+</html>

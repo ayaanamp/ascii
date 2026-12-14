@@ -1,0 +1,22 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+
+# Keep personal photos out of version control
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.mp4
+*.webm
+*.pdf
+my-portrait.js
